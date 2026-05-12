@@ -1,0 +1,33 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtualenv
+venv/
+.venv/
+
+# Logs and runtime artifacts
+logs/
+*.log
+*.pid
+
+# macOS
+.DS_Store
+
+# Local/editor noise
+.vscode/
+.idea/
+
+# Local junk discovered in source tree
+app/Users/
+app/~/
