@@ -30,6 +30,20 @@ Copy `.env.example` to `.env` and set values for your environment.
 - `VOICE_TTS_MAX_CHARS` — max chars spoken before compaction/truncation
 - `PUBLIC_BASE_URL` — public HTTPS base URL Twilio can reach for `/audio/*`
 
+## Azure Container Apps / FDPO audio storage
+
+These are planned production settings for the Azure Container Apps FDPO target.
+They are not fully implemented by the current app yet.
+
+- `AUDIO_STORAGE_MODE` — expected production value: `blob-proxy`
+- `AZURE_STORAGE_ACCOUNT_URL` — Blob service account URL, accessed privately by the app
+- `AZURE_STORAGE_CONTAINER` — private container for generated Azure Speech MP3 files
+- `VOICE_AUDIO_TTL_SECONDS` — expiration window for generated audio IDs/files
+
+FDPO deployments must not use Blob SAS URLs or public Blob containers for Twilio
+playback. The app should expose `GET /audio/{opaque-id}`, read private Blob
+Storage with managed identity or service principal, and stream audio to Twilio.
+
 ## Outbound ops API
 
 - `OUTBOUND_API_KEY` — bearer token required by `/ops/sms` and `/ops/call`

@@ -10,6 +10,11 @@ Use this when rebuilding `loyd-voice-gateway` in another environment.
 - Public HTTPS ingress
 - Optional Azure Speech resource
 
+For Azure Container Apps deployments in FDPO environments, also review
+`docs/azure-container-apps-fdpo.md` before implementation. That deployment path
+requires Private Endpoints and managed identity/service-principal access instead
+of Blob SAS URLs.
+
 ## 2. Clone repo
 
 ```bash
@@ -84,3 +89,8 @@ Method:
 - add secrets management
 - add monitoring/alerts
 - add automated tests
+
+For the Azure Container Apps target, production hardening includes
+containerization, Key Vault-backed secrets, VNet-integrated Container Apps,
+private Blob Storage access, app-proxied Azure Speech audio playback, structured
+logging, and IaC-managed Azure resources.

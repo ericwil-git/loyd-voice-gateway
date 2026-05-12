@@ -32,6 +32,11 @@
 - Twilio native TTS is simplest and requires no extra audio hosting.
 - Azure TTS writes MP3 files to disk and serves them via `/audio/{name}`.
 
+For the Azure Container Apps FDPO target, Azure TTS audio should be stored in
+private Blob Storage and served through app-proxied `GET /audio/{opaque-id}`
+URLs. Do not use Blob SAS URLs or public Blob access in FDPO deployments. See
+`docs/azure-container-apps-fdpo.md`.
+
 ### Local storage
 - Call logs are written under `VOICE_LOG_DIR`
 - Azure-generated audio files are written under `VOICE_AUDIO_DIR`
@@ -68,3 +73,19 @@ A working deployment usually requires all of these together:
 3. Public HTTPS ingress (currently cloudflared tunnel)
 4. OpenClaw gateway availability
 5. Optional Azure Speech for higher-quality TTS
+
+## Azure Container Apps target
+
+The recommended cloud target is Azure Container Apps with:
+
+- external HTTPS ingress for Twilio
+- custom domain for stable webhook URLs
+- VNet integration
+- Storage Private Endpoint
+- managed identity or service-principal access to private Blob Storage
+- Azure Speech for higher-quality TTS
+- app-proxied audio playback from `/audio/{opaque-id}`
+- Key Vault-backed secrets
+- Application Insights and Log Analytics
+
+This target is documented in `docs/azure-container-apps-fdpo.md`.

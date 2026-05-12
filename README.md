@@ -72,6 +72,15 @@ curl http://127.0.0.1:8000/healthz
 - Public HTTPS ingress for Twilio callbacks
 - Optional Azure Speech resource for Azure TTS mode
 
+## Azure Container Apps / FDPO target
+
+For the recommended Azure deployment approach, see
+`docs/azure-container-apps-fdpo.md`.
+
+The FDPO target uses Azure Container Apps, Azure Speech, private Blob Storage
+access through managed identity and Private Endpoint, and app-proxied audio
+playback. It intentionally avoids Blob SAS URLs and public storage access.
+
 ## Repo layout
 
 ```text
