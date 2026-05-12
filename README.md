@@ -97,4 +97,4 @@ requirements.txt     Python dependencies frozen from working local venv
 
 - `.env`, `venv/`, and `logs/` are intentionally not committed.
 - The current app is derived from a working local deployment and has now been packaged into repo form.
-- For rebuild instructions, start with `docs/rebuild-checklist.md` and `docs/architecture.md`.
+- For rebuild instructions, start with `docs/TECHSPEC.md`, `docs/rebuild-checklist.md`, and `docs/architecture.md`.
